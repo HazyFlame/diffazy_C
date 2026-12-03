@@ -52,11 +52,9 @@ public:
         fl_color(th::border);
         fl_rectf(x(), y() + h() - 1, w(), 1);
 
-        // brand mark
-        if (logo_ && logo_->w() > 0) {
-            int s = 30;
-            logo_->draw(x() + 22, y() + 12, s, s);
-        }
+        // brand mark - the embedded PNG is generated at exactly this size by
+        // tools/make_icons.py, so it is blitted 1:1 and never resampled.
+        if (logo_ && logo_->w() > 0) logo_->draw(x() + 22, y() + 12);
         th::label("diffazy", x() + 60, y() + 8, 240, 26, FL_ALIGN_LEFT | FL_ALIGN_INSIDE, th::text,
                   FL_HELVETICA, 18);
         th::label("So sánh Text · JSON · XML — tự format, tự sắp xếp, không lệch dòng", x() + 60,
@@ -619,6 +617,10 @@ void collectDisplays(Fl_Group* g, std::vector<Fl_Text_Display*>& out) {
 
 int main(int argc, char** argv) {
     th::init();
+    // FLTK resamples RGB images with nearest neighbour by default, which tears
+    // the small brand mark apart at non-integer scales (e.g. a 150% display).
+    Fl_Image::RGB_scaling(FL_RGB_SCALING_BILINEAR);
+    Fl_Image::scaling_algorithm(FL_RGB_SCALING_BILINEAR);
     App app;
 #ifdef _WIN32
     if (argc >= 3 && std::string(argv[1]) == "--snapshot") {
