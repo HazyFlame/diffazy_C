@@ -1,0 +1,17 @@
+# build output
+app/build/
+*.obj
+*.res
+*.exe
+*.pdb
+*.ilk
+*.bmp
+
+# third-party payload that is downloaded/rebuilt rather than committed
+third_party/fltk.tar.gz
+third_party/fltk-build/
+tools/cmake.zip
+tools/cmake-3.31.6-windows-x86_64/
+
+# scratch
+docs/_*

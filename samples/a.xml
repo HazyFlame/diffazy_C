@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config env="prod" version="2">
+  <!-- server settings -->
+  <server host="api.example.com" port="8080">
+    <timeout>30</timeout>
+    <retries>3</retries>
+  </server>
+  <features>
+    <feature name="search" enabled="true"/>
+    <feature name="export" enabled="false"/>
+  </features>
+  <limits>
+    <maxUpload>10485760</maxUpload>
+    <maxItems>100</maxItems>
+  </limits>
+</config>

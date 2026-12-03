@@ -1,0 +1,13 @@
+server:
+  host: api.example.com
+  port: 8080
+  timeout: 60
+  retries: 3
+  keepalive: true
+features:
+  - search
+  - export
+  - sso
+logging:
+  level: debug
+  file: /var/log/app.log

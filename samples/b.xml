@@ -1,0 +1,15 @@
+<config version="2" env="prod">
+  <server port="8080" host="api.example.com">
+    <retries>3</retries>
+    <timeout>60</timeout>
+  </server>
+  <features>
+    <feature name="export" enabled="true"/>
+    <feature name="search" enabled="true"/>
+    <feature name="sso" enabled="true"/>
+  </features>
+  <limits>
+    <maxItems>100</maxItems>
+    <maxUpload>20971520</maxUpload>
+  </limits>
+</config>
